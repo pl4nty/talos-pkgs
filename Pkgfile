@@ -1,13 +1,13 @@
-# syntax = ghcr.io/siderolabs/bldr:v0.6.6
+# syntax = ghcr.io/pl4nty/bldr:71608c9
 
 format: v1alpha2
 
 vars:
-  TOOLCHAIN_MUSL_IMAGE: ghcr.io/siderolabs/toolchain-musl:v1.15.0
-  TOOLS_PREFIX: ghcr.io/siderolabs/
-  TOOLS_REV: v1.16.0-alpha.0
-  LLVM_IMAGE: ghcr.io/siderolabs/llvm
-  RUSTC_IMAGE: ghcr.io/siderolabs/rustc:v1.16.0-alpha.0
+  TOOLCHAIN_MUSL_IMAGE: ghcr.io/pl4nty/toolchain-musl:31b7fb5
+  TOOLS_PREFIX: ghcr.io/pl4nty/
+  TOOLS_REV: afd1ca6
+  LLVM_IMAGE: ghcr.io/pl4nty/llvm
+  RUSTC_IMAGE: ghcr.io/pl4nty/rustc:b85f348
 
   # renovate: datasource=github-tags depName=aws-neuron/aws-neuron-driver
   aws_neuron_driver_version: 2.32.27.0
@@ -115,6 +115,8 @@ vars:
   kspp_sha256: 90f9f8b74247607651f2a501e914f594567f269255b5048e92effa9b7b4ff3c1
   kspp_sha512: 55f35ce46a0d44746780b9e47fef0d6383096ef519686022afdfdaae571a7d8749c02f45a0c6e9f07c36a4e8f51dc05b4e49131354eab8c892fc2690274face4
 
+  # CONFIG_MMC_SDHCI_OF_DWCMSHC and CONFIG_DW_AXI_DMAC=y not m to troubleshoot DMA issues
+  # extractVersion=^next-(?<version>.*)$ depName=git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
   # renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
   linux_version: 7.3.11
   linux_sha256: 8113b22d40f3b971283e134e5c666b3ad7f3874d9c1e9bbc0356ca3ff6cfc65e

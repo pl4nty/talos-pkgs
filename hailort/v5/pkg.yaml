@@ -17,20 +17,22 @@ steps:
         sha256: "{{ .hailort_v5_hailo10h_fw_sha256 }}"
         sha512: "{{ .hailort_v5_hailo10h_fw_sha512 }}"
     env:
-      ARCH: {{ if eq .ARCH "aarch64"}}arm64{{ else if eq .ARCH "x86_64" }}x86_64{{ else }}unsupported{{ end }}
+      ARCH: {{ if eq .ARCH "aarch64"}}arm64{{ else if eq .ARCH "x86_64" }}x86_64{{ else if eq .ARCH "riscv64" }}riscv{{ else }}unsupported{{ end }}
       LLVM: 1
+    cachePaths:
+      - /src/build
     prepare:
       - |
         tar xf hailort-driver.tar.gz --strip-components=1
       - |
-        mkdir -p /rootfs/usr/lib/modules/$(cat /src/include/config/kernel.release)/ /rootfs/usr/lib/firmware/hailo/hailo10h/
+        mkdir -p /rootfs/usr/lib/modules/$(cat /src/build/include/config/kernel.release)/ /rootfs/usr/lib/firmware/hailo/hailo10h/
     build:
       - |
-        make -j $(nproc) KERNEL_DIR=/src/ pcie
+        make -j $(nproc) KERNEL_DIR=/src/build pcie
     install:
       - |
         tar xf hailo10h_fw.tar.gz -C /rootfs/usr/lib/firmware/hailo/hailo10h/
-        make -j $(nproc) -C /src M=$(pwd) HAILO_DRIVER=pcie modules_install INSTALL_MOD_PATH=/rootfs/usr INSTALL_MOD_DIR=kernel/drivers/misc INSTALL_MOD_STRIP=1
+        make -j $(nproc) -C /src/build M=$(pwd) HAILO_DRIVER=pcie modules_install INSTALL_MOD_PATH=/rootfs/usr INSTALL_MOD_DIR=kernel/drivers/misc INSTALL_MOD_STRIP=1 CONFIG_MODULE_SIG_KEY=/src/build/certs/signing_key.pem
     test:
       - |
         # https://www.kernel.org/doc/html/v4.15/admin-guide/module-signing.html#signed-modules-and-stripping
